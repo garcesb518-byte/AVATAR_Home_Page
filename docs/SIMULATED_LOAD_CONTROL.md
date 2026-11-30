@@ -1,3 +1,5 @@
+> **Updated backend:** `python server.py` now runs the read-only historical load monitor instead of ON/OFF control. See [Historical load monitor](HISTORICAL_LOAD_MONITOR.md) for the current labels, comparison basis, and replay instructions. The simulator instructions below describe the retained legacy controller only.
+
 # AVATAR simulated-load integration
 
 This project integrates a virtual 60 W demonstration load with the current AVATAR

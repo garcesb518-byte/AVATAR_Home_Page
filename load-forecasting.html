@@ -200,59 +200,41 @@
   </div>
 
   <section id="load-control" class="load-control" aria-labelledby="control-title" data-state="UNKNOWN">
-    <span class="control-badge">SIMULATION ONLY · NO PHYSICAL RELAY</span>
-    <h2 id="control-title">Forecast-driven load control</h2>
+    <span class="control-badge">READ-ONLY PYTHON LOAD MONITOR</span>
+    <h2 id="control-title">Load compared with historical patterns</h2>
     <div id="control-local-setup" class="control-card" hidden>
-      <strong>Run the Python demonstration on your computer</strong>
-      <p>This public page shows the demonstration interface. The working controls run with the Python backend on your computer.</p>
-      <p><a href="https://github.com/garcesb518-byte/AVATAR_Home_Page/archive/refs/heads/main.zip">Download the latest project ZIP</a> · <a href="https://github.com/garcesb518-byte/AVATAR_Home_Page/blob/main/docs/SIMULATED_LOAD_CONTROL.md">Setup and demonstration instructions</a></p>
-      <p>After setup, run <code>python server.py</code> and open <code>http://127.0.0.1:8000/load-forecasting</code>.</p>
+      <strong>Run the Python backend on your computer</strong>
+      <p>Download the latest project, run <code>python server.py</code>, and open <code>http://127.0.0.1:8000/load-forecasting</code>.</p>
+      <a href="https://github.com/garcesb518-byte/AVATAR_Home_Page/archive/refs/heads/main.zip">Download latest project ZIP</a>
     </div>
-    <p>Use the campus demand forecast to switch one virtual demonstration load. The 60 W lamp is illustrative; it is not a measurement or a model of campus demand reduction.</p>
+    <p>Each forecast hour is compared with the same hour in the historical weekday/weekend profile used by this tab. This monitor does not switch a relay or measure live campus demand.</p>
     <div class="control-grid">
       <article class="control-card">
         <strong id="control-connection">Checking backend…</strong>
-        <span id="control-state" class="control-lamp" aria-live="polite">Unknown</span>
-        <p>Simulated load state · 60 W illustrative load</p>
-        <p class="control-small">Last commanded state: <strong id="control-commanded">—</strong></p>
+        <h3 id="control-state" aria-live="polite">Waiting for forecast</h3>
+        <p>Forecast load: <strong id="control-value">—</strong></p>
+        <p>Historical-profile reference: <strong id="control-reference">—</strong></p>
+        <p>Difference: <strong id="control-difference">—</strong></p>
         <p id="control-mode" class="control-badge">—</p>
-        <div class="control-buttons">
-          <button type="button" data-action="on" disabled>Turn ON (manual)</button>
-          <button type="button" data-action="off" disabled>Turn OFF (manual)</button>
-        </div>
       </article>
       <article class="control-card">
-        <strong>Control mode</strong>
+        <strong>Display mode</strong>
         <div class="control-buttons">
-          <button type="button" data-action="manual" data-mode="manual" disabled>Manual</button>
-          <button type="button" data-action="automatic" data-mode="automatic" disabled>Automatic (real time)</button>
-          <button type="button" data-action="replay" data-mode="replay" disabled>Replay forecast (120×)</button>
+          <button type="button" data-mode="manual" disabled>Pause</button>
+          <button type="button" data-mode="automatic" disabled>Current time</button>
+          <button type="button" data-mode="replay" disabled>Replay forecast (120×)</button>
         </div>
-        <p class="control-small">Automatic follows the current Eastern-time interval. Replay starts at the forecast’s first interval: one forecast hour passes every 30 seconds. Manual stops automatic decisions.</p>
-        <p><strong id="control-value">—</strong> · <span id="control-forecast-status">Awaiting forecast</span></p>
-        <p id="control-interval" class="control-small"></p>
-        <p class="control-small">Controller clock: <span id="control-clock">—</span></p>
-        <p id="control-source" class="control-small"></p>
+        <p>Current time waits for a forecast covering now. To view tomorrow’s labels immediately, choose Replay: one forecast hour passes every 30 seconds.</p>
+        <p id="control-interval"></p>
+        <p>Monitor clock: <span id="control-clock">—</span></p>
         <p id="control-decision" aria-live="polite"></p>
       </article>
     </div>
-    <h3>Automatic switching rules</h3>
-    <p id="control-rules">Default demo rules: OFF at 250 kW or higher, ON at 230 kW or lower, otherwise hold. Minimum 60 seconds between automatic switches.</p>
-    <p class="control-small">These are editable demonstration thresholds for the proxy, not approved campus operating limits. Edit in Manual mode.</p>
-    <div class="control-form">
-      <label>OFF threshold (kW)<input id="rule-off" type="number" min="0.01" step="any" value="250" required></label>
-      <label>ON threshold (kW)<input id="rule-on" type="number" min="0" step="any" value="230" required></label>
-      <label>Minimum interval (seconds)<input id="rule-minimum" type="number" min="1" max="3600" value="60" required></label>
-      <button type="button" data-action="configure" disabled>Apply rules</button>
-    </div>
-    <div class="control-buttons">
-      <button type="button" data-action="disconnect" disabled>Simulate disconnection</button>
-      <button type="button" data-action="reconnect" disabled>Reconnect simulator</button>
-    </div>
-    <p id="control-message" role="status">Connecting to the local simulation backend…</p>
-    <p id="control-fetch" class="control-small"></p>
-    <p id="control-warning" class="control-small control-warning"></p>
-    <details><summary>Controller event log</summary><ol id="control-events" class="control-events"></ol></details>
+    <h3>How labels are determined</h3>
+    <p>Average load: within ±5% of the same-hour reference, including the boundaries. Above average load: more than 5% above. Below average load: more than 5% below. This is a display tolerance, not a statistical confidence interval or operating limit.</p>
+    <p id="control-source">Reference: historical Bartley median hourly patterns for weekdays/weekends, scaled to the campus daily-energy baseline. This is not a measured campus-wide hourly mean.</p>
+    <p id="control-warning" class="control-warning"></p>
+    <p id="control-message" role="status">Connecting to the local Python backend…</p>
   </section>
 
 </section>  <section class="content-section page-return">
@@ -274,6 +256,7 @@
   </footer>
 </div>
 <script src="static/script.js?v=20261115-survey-nav-2"></script>
-<script src="static/load-control.js"></script>
+<script src="static/load-control.js?v=historical-labels-1"></script>
 </body>
 </html>
+

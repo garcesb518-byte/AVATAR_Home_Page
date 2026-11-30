@@ -1,18 +1,18 @@
-"""Run the integrated AVATAR site and simulated load locally: python server.py."""
+"""Run the integrated AVATAR site and historical load monitor: python server.py."""
 import os
 from pathlib import Path
 from flask import Flask, abort, send_from_directory
 from werkzeug.serving import make_server
 from control_api import ControlWorker, register_control
 from forecast_service import ForecastService, load_weather
-from load_control import SimulatedLoad
+from load_monitor import LoadMonitor
 
 ROOT = Path(__file__).resolve().parent
 
 
 def create_app(controller=None, forecast_service=None):
     app = Flask(__name__, static_folder=str(ROOT / 'static'))
-    controller = controller or SimulatedLoad(cache_path=ROOT / 'instance' / 'forecast-cache.json')
+    controller = controller or LoadMonitor(cache_path=ROOT / 'instance' / 'forecast-cache.json')
     forecast_service = forecast_service or ForecastService(
         weather_loader=None if os.getenv('AVATAR_WEATHER_ENABLED', '1') == '0' else load_weather)
     register_control(app, controller, forecast_service)
@@ -52,7 +52,7 @@ def main():
     server = make_server('127.0.0.1', port, app, threaded=True)
     worker = ControlWorker(app.extensions['load_controller'], f'http://127.0.0.1:{port}/api/forecast')
     worker.start()
-    print(f'AVATAR simulation: open http://127.0.0.1:{port}/load-forecasting (Ctrl+C to stop)', flush=True)
+    print(f'AVATAR historical load monitor: open http://127.0.0.1:{port}/load-forecasting (Ctrl+C to stop)', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -64,3 +64,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
