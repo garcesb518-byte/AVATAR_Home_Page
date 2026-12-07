@@ -15,6 +15,65 @@
 @media(min-width:1081px){.site-header{flex-wrap:nowrap}.site-header .main-nav{margin-left:auto;flex:0 0 auto}.site-header .survey-header-link{margin-left:0}}
 @media(max-width:1080px){.site-header .survey-header-link{order:0;margin-left:auto}.site-header .menu-button{order:1}.site-header .main-nav{order:2}}
 @media(max-width:480px){.site-header .survey-header-link{padding:10px;font-size:12px}}
+
+/* Acknowledgments page */
+
+.acknowledgments-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px 65px;
+}
+
+.acknowledgments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ack-card {
+  background: #ffffff;
+  border: 1px solid #d1e4df;
+  border-left: 4px solid #2b9878;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.ack-card h2 {
+  font-size: 1.2rem;
+  color: #123b49;
+  margin: 0 0 12px;
+}
+
+.ack-card p {
+  color: #36515b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.ack-card a {
+  color: #145879;
+  text-decoration: none;
+}
+
+.ack-card a:hover {
+  text-decoration: underline;
+}
+
+.ack-closing {
+  margin: 35px auto 0;
+  max-width: 850px;
+  text-align: center;
+  line-height: 1.7;
+  color: #36515b;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .acknowledgments-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -36,13 +95,87 @@
   <a class="survey-header-link" href="student-survey.html">Student Survey</a>
 </header>
 
-  <main>
-<section class="page-hero">
+  
+<main>
+  <section class="page-hero">
     <p class="eyebrow">AVATAR</p>
     <h1>Acknowledgements</h1>
-    <p>Use this page to recognize project advisors, Villanova Facilities, faculty, students, and other collaborators.</p>
-</section>
-  </main>
+    <p>
+      The AVATAR team would like to extend our sincere appreciation
+      to the individuals and departments whose guidance, contributions,
+      and support helped make this project possible.
+    </p>
+  </section>
+
+  <section class="acknowledgments-container">
+    <div class="acknowledgments-grid">
+
+      <article class="ack-card">
+        <h2>
+          <a href="https://gliangdu.github.io/"
+             target="_blank" rel="noopener noreferrer">
+            Dr. Liang Du
+          </a>
+        </h2>
+        <p>
+          Our faculty advisor, whose guidance, feedback, and
+          continued support helped shape the development
+          of the AVATAR project.
+        </p>
+      </article>
+
+      <article class="ack-card">
+        <h2>Dr. Mary McRae</h2>
+        <p>
+          For providing valuable insights into student-led
+          sustainability initiatives and helping us better
+          understand how the website could encourage student
+          engagement.
+        </p>
+      </article>
+
+      <article class="ack-card">
+        <h2>
+          <a href="https://www.villanova.edu/university/media/press-releases/2024/vp-fm.html"
+             target="_blank" rel="noopener noreferrer">
+            Marilou Smith
+          </a>
+        </h2>
+        <p>
+          For supporting our efforts to connect with Facilities
+          Management and helping us make progress toward
+          obtaining campus building energy data.
+        </p>
+      </article>
+
+      <article class="ack-card">
+        <h2>Simon Brooks</h2>
+        <p>
+          For helping facilitate communication with Facilities
+          Management and providing valuable insight into the
+          challenges of accessing campus energy data.
+        </p>
+      </article>
+
+      <article class="ack-card">
+        <h2>Villanova University Facilities Management</h2>
+        <p>
+          For their time, cooperation, and assistance in
+          supporting our efforts to better understand
+          campus energy consumption.
+        </p>
+      </article>
+
+    </div>
+
+    <p class="ack-closing">
+      We are grateful for everyone's contributions toward making
+      campus energy information more accessible and promoting
+      sustainability awareness throughout the Villanova community.
+    </p>
+  </section>
+</main>
+
 
   <footer class="site-footer">
     <strong>AVATAR</strong>

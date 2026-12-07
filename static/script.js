@@ -13,7 +13,7 @@ const displayDateTime=value=>{
 };
 
 const NAV_GROUPS = [
-  {label:'Campus Energy', links:[['energy-usage.html','Energy Usage'],['load-forecasting.html','Load Forecasting'],['what-ifs.html','What-Ifs'],['data.html','Data']]},
+  {label:'Campus Energy', links:[['energy-usage.html','Energy Usage'],['sustainability.html','Sustainability'],['load-forecasting.html','Load Forecasting'],['what-ifs.html','What-Ifs'],['data.html','Data']]},
   {label:'Learn & Explore', links:[['power-basics.html','Power Basics'],['fun-facts.html','Fun Facts'],['dorm-facts.html','Dorm Facts'],['campus-map.html','Campus Map'],['sustainability-resources.html','Sustainability Resources']]},
   {label:'About AVATAR', links:[['why-avatar.html','Why AVATAR?'],['meet-the-team.html','Meet the Team'],['acknowledgements.html','Acknowledgements']]}
 ];
