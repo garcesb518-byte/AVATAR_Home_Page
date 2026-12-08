@@ -32,7 +32,7 @@
 .route-guide .flight-map {margin:0 auto}
 .route-guide h2 {margin:0 0 6px}
 .route-guide p {max-width:43ch}
-.route-guide a {font-size:.87rem}
+.route-guide .route-emissions {margin:14px 0 0;color:#123e50}
 @media(max-width:800px){.route-guide{grid-template-columns:1fr}}
 .scope-method {margin-top:24px}
 .scope-method p {max-width:90ch}
@@ -106,7 +106,7 @@
       <p class="eyebrow">The comparison route</p>
       <h2 id="route-title">Dallas–Fort Worth to San Francisco</h2>
       <p>Picture a plane leaving Texas and landing on the California coast. One nonstop trip covers <b>1,469 miles</b> and takes <b>about four hours</b>.</p>
-      <a href="https://www.directflights.com/DFW-SFO">Route source: Directflights</a>
+      <p class="route-emissions">Estimated CO₂ from fuel burned on one flight: <strong id="route-tonnes"></strong> metric tons.</p>
     </div>
   </section>
   <section class="scope-method">
@@ -143,8 +143,10 @@ const fmt = (value, digits) => value.toLocaleString("en-US", {
 function show(id, value) {
   document.getElementById(id).textContent = value;
 }
+const tonnesPerFlight = 2899 * 9.75 / 1000;
+show("route-tonnes", fmt(tonnesPerFlight, 5));
 function showFlights(id, tonnes) {
-  const count = Math.round(tonnes / (2899 * 9.75 / 1000));
+  const count = Math.round(tonnes / tonnesPerFlight);
   show(id + "-count", fmt(count, 0) + (count === 1 ? " flight" : " flights"));
   document.getElementById(id + "-flight").hidden = false;
 }
