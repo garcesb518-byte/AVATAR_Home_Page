@@ -36,7 +36,15 @@
 @media(max-width:800px){.route-guide{grid-template-columns:1fr}}
 .scope-method {margin-top:24px}
 .scope-method p {max-width:90ch}
-.scope-method #factor {color:#17684e}
+.factor-example {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.factor-example>div {border:1px solid #d4e5dc;border-radius:12px;background:#f2f8f5;padding:18px}
+.factor-example h3 {margin:0 0 8px;color:#285e4a;font-size:.9rem}
+.factor-example strong {color:#103752;font-size:clamp(1.45rem,3vw,2rem)}
+.factor-example p {margin:6px 0 0}
+.gas-table {border-collapse:collapse;width:100%;max-width:680px;color:#123e50}
+.gas-table th,.gas-table td {text-align:left;padding:9px 6px;border-bottom:1px solid #d4e5dc}
+.gas-table thead {background:#eff6f3}
+@media(max-width:600px){.factor-example{grid-template-columns:1fr}}
 @media(max-width:800px){.scope-cards{grid-template-columns:1fr}}
 </style>
 <style>
@@ -111,11 +119,18 @@
   </section>
   <section class="scope-method">
     <h2>Electricity emissions factor</h2>
+    <p>For every <b>1 MWh</b> (1,000 kWh) of electricity Villanova buys, we estimate how much greenhouse gas was released to generate it. We use EPA’s 2023 average for RFC East, the grid region that serves Villanova.</p>
+    <div class="factor-example">
+      <div><h3>Emissions per MWh</h3><strong id="factor-kg"></strong><p>of CO₂ equivalent per MWh. CO₂e combines the warming effects of three gases into one number.</p></div>
+      <div><h3>One average campus day</h3><strong id="factor-day"></strong><p id="factor-example-text"></p></div>
+    </div>
+    <details><summary>Where does the factor come from?</summary>
+      <p>EPA reports pounds of each gas released per MWh. The multiplier converts each gas to the amount of CO₂ with the same estimated warming effect over 100 years.</p>
+      <table class="gas-table"><thead><tr><th scope="col">Gas</th><th scope="col">lb per MWh</th><th scope="col">Warming multiplier</th></tr></thead><tbody id="factor-rows"></tbody></table>
+      <p id="factor-math"></p>
+      <p><a href="https://www.epa.gov/egrid/summary-data">EPA eGRID regional electricity rates</a> · <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/">IPCC warming multipliers, Table 7.15</a></p>
+    </details>
     <details><summary>How the flight comparison works</summary><p>The 2019 Dallas–Fort Worth and San Francisco route estimate averages 2,899 US gallons per whole one-way flight across both directions. At 9.75 kg CO₂ per gallon of jet fuel, one flight emits about 28.265 metric tons CO₂. We divide electricity emissions in metric tons CO₂e by that estimate. Aircraft, winds and routing affect actual fuel use.</p><a href="https://green-airlines.com/routes/dallas-fort-worth-to-san-francisco/">Route fuel estimate</a> · <a href="https://www.epa.gov/climateleadership/ghg-emission-factors-hub">EPA jet fuel factor</a></details>
-    <p><strong id="factor"></strong> · EPA eGRID 2023, RFC East (RFCE).</p>
-    <p id="factor-math"></p>
-    <a href="https://www.epa.gov/egrid/summary-data">EPA eGRID regional electricity rates</a> ·
-    <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/">IPCC AR6, Chapter 7, Table 7.15</a>
   <details>
     <summary>Meter method, missing data, and handoff</summary>
     <p>Each usable 15-minute demand reading contributes kW × 0.25 hours of electricity in kWh. AVATAR’s Energy Usage profile supplies the daily totals and annual estimate. Divide kWh by 1,000 to obtain MWh, then multiply by the regional emissions factor.</p>
@@ -153,9 +168,20 @@ function showFlights(id, tonnes) {
 const campusTonnes = campusMWhPerDay * factor;
 showFlights("campus", campusTonnes);
 show("baseline", campusMWhPerDay + " MWh/day");
-show("factor", fmt(factor, 6) + " metric tons CO₂e/MWh");
-show("factor-math", '(' + gases.co2 + ' + ' + gases.ch4 + ' × ' + gwp.ch4 + ' + ' +
-  gases.n2o + ' × ' + gwp.n2o + ') lb CO₂e/MWh ÷ ' + poundsPerTonne + ' lb/metric ton.');
+show("factor-kg", "≈ " + fmt(factor * 1000, 0) + " kg CO₂e");
+show("factor-day", fmt(campusTonnes, 2) + " metric tons CO₂e");
+show("factor-example-text", fmt(campusMWhPerDay, 0) + " MWh/day × " + fmt(factor, 6) + " metric tons CO₂e/MWh.");
+const gasRows = [
+  ["Carbon dioxide (CO₂)", gases.co2, 1],
+  ["Methane (CH₄, fossil)", gases.ch4, gwp.ch4],
+  ["Nitrous oxide (N₂O)", gases.n2o, gwp.n2o]
+];
+document.getElementById("factor-rows").innerHTML = gasRows.map(([name, rate, weight]) =>
+  '<tr><th scope="row">' + name + '</th><td>' + rate + '</td><td>× ' + weight + '</td></tr>'
+).join("");
+show("factor-math", "Multiply each row’s rate by its multiplier, then add the three results: " +
+  fmt(factor * poundsPerTonne, 4) + " lb CO₂e/MWh. Divide by " + fmt(poundsPerTonne, 2) +
+  " pounds per metric ton to get " + fmt(factor, 6) + " metric tons CO₂e/MWh.");
 show("campus-result", fmt(campusTonnes, 2) + " metric tons CO₂e/day");
 show("campus-check", campusMWhPerDay + " MWh/day × " + fmt(factor, 6) +
   " metric tons CO₂e/MWh = " + fmt(campusTonnes, 2) + " metric tons CO₂e/day.");
